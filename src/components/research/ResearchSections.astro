@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { RESEARCH_SECTIONS, type Locale } from "../../i18n/pages";
 import ResearchList from "./ResearchList.astro";
-import { UAE_POLICY_PUBLICATION } from "../../i18n/policy";
+import { UAE_POLICY_PUBLICATION, ASIA_PACIFIC_OIL_PUBLICATION } from "../../i18n/policy";
 import PresentationList from "./PresentationList.astro";
 
 interface Props {
@@ -13,13 +13,27 @@ interface Props {
 const { publications, locale } = Astro.props;
 const labels = RESEARCH_SECTIONS[locale];
 const policy = UAE_POLICY_PUBLICATION[locale];
+const oilPolicy = ASIA_PACIFIC_OIL_PUBLICATION[locale];
 ---
 
 <section class="section" aria-labelledby="policy-research">
     <h2 id="policy-research" class="section-title">{labels.policy}</h2>
     <div class="research-section-content">
         <article class="research-item">
-            <h3 class="research-title">
+            <h3 class="research-title" data-work-number="2">
+                <a href={ASIA_PACIFIC_OIL_PUBLICATION.originalUrl}>{oilPolicy.title}</a>
+            </h3>
+            <div class="research-meta">
+                <span>{oilPolicy.coauthorLabel} <bdi lang={locale === "ko" ? "ko" : "en"} dir="ltr">{locale === "ko" ? ASIA_PACIFIC_OIL_PUBLICATION.coauthors : ASIA_PACIFIC_OIL_PUBLICATION.coauthorsEnglish}</bdi></span>
+                <span lang="ko" dir="ltr">{ASIA_PACIFIC_OIL_PUBLICATION.series}</span>
+                <time datetime={ASIA_PACIFIC_OIL_PUBLICATION.date}>{oilPolicy.dateLabel}</time>
+            </div>
+            <div class="research-meta policy-links">
+                <a href={ASIA_PACIFIC_OIL_PUBLICATION.originalUrl}>{policy.originalLabel}</a>
+            </div>
+        </article>
+        <article class="research-item">
+            <h3 class="research-title" data-work-number="1">
                 <a href={locale === "ar" ? UAE_POLICY_PUBLICATION.ar.summaryUrl : locale === "en" ? UAE_POLICY_PUBLICATION.summaryUrl : UAE_POLICY_PUBLICATION.originalUrl}>{policy.title}</a>
             </h3>
             <div class="research-meta">
