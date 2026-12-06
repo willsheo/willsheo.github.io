@@ -26,7 +26,7 @@ const presentations = PRESENTATIONS
                 <h3 class="research-title" dir="auto">{details.title}</h3>
                 <div class="research-meta presentation-meta">
                     <span>{details.location}</span>
-                    <time datetime={item.date}>{new Intl.DateTimeFormat(details.language ?? locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(item.date))}</time>
+                    <time datetime={item.date} lang={details.dateLanguage ?? details.language ?? locale}>{new Intl.DateTimeFormat(details.dateLanguage ?? details.language ?? locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(item.date))}</time>
                 </div>
                 {(item.eventUrl || item.slidesUrl) && <div class="research-meta presentation-links">
                     {item.eventUrl && <a href={item.eventUrl}>{labels.source}</a>}

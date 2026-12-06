@@ -17,6 +17,7 @@ export interface Presentation {
     translations: Partial<Record<Locale, {
         title: string;
         language?: Locale;
+        dateLanguage?: Locale;
         location: string;
     }>>;
 }
@@ -34,6 +35,29 @@ const koreaOmanForum = {
 };
 
 export const PRESENTATIONS: Presentation[] = [{
+    id: "joint-fall-conference-kames-2026",
+    date: "2026-12-05",
+    category: "policy",
+    approvedForPublication: true,
+    translations: {
+        en: {
+            title: "2026 KAALL-KAIS-KAMES Joint Fall Conference (KAMES Session)",
+            location: "Hankuk University of Foreign Studies, Seoul, Korea",
+            language: "en",
+        },
+        ko: {
+            title: "2026년 공동 추계 학술대회 (한국중동학회 세션)",
+            location: "한국외국어대학교, 서울, 대한민국",
+            language: "ko",
+            dateLanguage: "en",
+        },
+        ar: {
+            title: "2026 KAALL-KAIS-KAMES Joint Fall Conference (KAMES Session)",
+            location: "Hankuk University of Foreign Studies, Seoul, Korea",
+            language: "en",
+        },
+    },
+}, {
     id: "korea-oman-economic-cooperation-forum-2026",
     date: "2026-11-03",
     category: "policy",
