@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../../i18n/pages";
-import { PRESENTATIONS, PRESENTATION_LABELS, type Presentation } from "../../i18n/presentations";
+import { ACADEMIC_PRESENTATIONS, PRESENTATIONS, PRESENTATION_LABELS, type Presentation } from "../../i18n/presentations";
 
 interface Props {
     locale: Locale;
@@ -17,7 +17,12 @@ const presentations = PRESENTATIONS
 <section class="section" aria-labelledby={`presentations-${category}`}>
     <h2 id={`presentations-${category}`} class="section-title">{labels[category]}</h2>
     <div class="presentation-content">
-    {presentations.length === 0 && <p>{labels.empty}</p>}
+    {category === "academic" && <ul class="presentation-list" lang="en" dir="ltr">
+        {ACADEMIC_PRESENTATIONS.map(({ year, names }) => (
+            <li class="research-item"><strong>{year}:</strong> {names.join(", ")}</li>
+        ))}
+    </ul>}
+    {category === "policy" && presentations.length === 0 && <p>{labels.empty}</p>}
     {presentations.length > 0 && <ul class="presentation-list">
     {presentations.map(item => {
         const details = item.translations[locale]!;

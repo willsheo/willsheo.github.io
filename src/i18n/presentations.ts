@@ -1,5 +1,9 @@
 import type { Locale } from "./pages";
 
+export const ACADEMIC_PRESENTATIONS = [
+    { year: 2026, names: ["Jeonbuk National University", "KIEA Winter Conference"] },
+];
+
 export const PRESENTATION_LABELS = {
     en: { academic: "Academic Presentations", policy: "Policy Presentations", empty: "No presentations listed yet.", event: "Event", organizer: "Organizer", date: "Date", location: "Location", source: "Event information", slides: "Slides" },
     ko: { academic: "학술 발표", policy: "정책 발표", empty: "아직 등록된 발표 내역이 없습니다.", event: "행사명", organizer: "주최 기관", date: "날짜", location: "장소", source: "행사 안내", slides: "발표자료" },
