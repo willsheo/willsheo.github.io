@@ -10,6 +10,7 @@ const publications = defineCollection({
         order: z.number().int().positive().optional(),
         date: z.string().optional(),
         journal: z.string().optional(),
+        submissionStatus: z.string().optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
         description: z.string().optional(),

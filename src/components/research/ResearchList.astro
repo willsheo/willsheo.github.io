@@ -64,6 +64,7 @@ function formatJournalHtml(value?: string) {
                                 Paper
                             </a>
                         )}
+                        {entry.data.submissionStatus && <span>{entry.data.submissionStatus}</span>}
                     </div>
 
                     {entry.data.description && (
