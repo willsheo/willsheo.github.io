@@ -5,7 +5,7 @@ export const PAGES: PagesConfig = {
         title: "About",
         subtitle: "",
         description:
-            "Seonmin Will Heo is an Associate Research Fellow at KIEP whose research examines environmental shocks, housing markets, air pollution, and household responses.",
+            "Seonmin Will Heo is an Associate Research Fellow at KIEP and an applied microeconomist studying topics ranging from air pollution to artificial intelligence.",
         isActive: true,
     },
     publications: {
